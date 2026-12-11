@@ -1,0 +1,259 @@
+{
+  "service": "freshfizz-sales-assistant",
+  "version": "1.1.0",
+  "authHeaderNote": "Prototype uses X-Demo-User-Id and X-Demo-Role headers (or Authorization: Bearer <user_id>) to simulate verified JWT claims for RBAC + RLS.",
+  "errorEnvelope": {
+    "error": {
+      "code": "STRING_ERROR_CODE",
+      "message": "Human readable explanation",
+      "details": {}
+    }
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "summary": "Service health, DB/store status, cache stats, and active scheme count",
+      "requestSchema": {},
+      "responseSchema": {
+        "status": "ok",
+        "db": "connected",
+        "active_schemes": 5,
+        "cache_entries": 2,
+        "timestamp": "2026-12-11T08:30:00Z"
+      },
+      "errorSchema": {
+        "error": { "code": "SERVICE_UNAVAILABLE", "message": "Database unreachable", "details": {} }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/personas",
+      "summary": "List seeded demo personas (reps, territory manager, trade marketing admin) for testing RLS & RBAC",
+      "requestSchema": {},
+      "responseSchema": {
+        "personas": [
+          {
+            "user_id": "REP_101",
+            "name": "Ravi Kumar",
+            "role": "rep",
+            "territory_id": "HYD_SOUTH",
+            "region": "Telangana",
+            "beat_size": 165,
+            "preferred_lang": "te"
+          }
+        ]
+      },
+      "errorSchema": {
+        "error": { "code": "INTERNAL_ERROR", "message": "Failed to load personas", "details": {} }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/visit-plan/today",
+      "summary": "Get precomputed prioritized daily visit plan (top 30-40 from rep's ~150-200 beat) with product pitch signals",
+      "requestSchema": {
+        "headers": { "X-Demo-User-Id": "REP_101", "X-Demo-Role": "rep" },
+        "query": { "limit": 35 }
+      },
+      "responseSchema": {
+        "plan_date": "2026-12-11",
+        "rep_id": "REP_101",
+        "territory_id": "HYD_SOUTH",
+        "beat_total_outlets": 165,
+        "selected_count": 35,
+        "cache_hit": true,
+        "generated_at": "2026-12-11T06:00:00Z",
+        "outlets": [
+          {
+            "outlet_id": "OUT_1001",
+            "name": "Sri Lakshmi Kirana",
+            "channel": "kirana",
+            "region": "Telangana",
+            "area": "Dilsukhnagar",
+            "priority_rank": 1,
+            "priority_score": 94.5,
+            "days_since_last_order": 16,
+            "last_order_drop_pct": 32.0,
+            "reason_tags": ["overdue_reorder", "order_drop", "active_scheme"],
+            "recommended_skus": [
+              {
+                "sku_id": "SKU_COLA_500",
+                "sku_name": "FreshFizz Cola 500ml (24-pack)",
+                "pitch_signal": "bought_before_overdue",
+                "pitch_reason": "Usually orders every 10 days; last order 16 days ago + active slab scheme",
+                "suggested_qty": 25,
+                "in_stock_qty": 420,
+                "scheme_id": "SCH_2026_12_COLA",
+                "scheme_summary": "Tiered Slab: 5% off at 10+ cases, 8% off at 25+ cases (valid till Dec 31)"
+              }
+            ]
+          }
+        ]
+      },
+      "errorSchema": {
+        "error": { "code": "FORBIDDEN", "message": "Only sales reps have personal daily visit plans", "details": {} }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/assistant/query",
+      "summary": "Multilingual Q&A (EN/TE/HI/Tenglish) with RLS isolation, placeholder-filled scheme replies, and safe order-drop diagnostics",
+      "requestSchema": {
+        "headers": { "X-Demo-User-Id": "REP_101", "X-Demo-Role": "rep" },
+        "body": {
+          "query": "Ee shop ki ee month scheme enti?",
+          "outlet_id": "OUT_1001",
+          "preferred_lang": "auto"
+        }
+      },
+      "responseSchema": {
+        "answer": "శ్రీ లక్ష్మీ కిరాణా (kirana) కోసం డిసెంబర్ స్కీమ్: FreshFizz Cola 500ml 10+ కేసులు ఆర్డర్ చేస్తే 5% తగ్గింపు, 25+ కేసులకు 8% తగ్గింపు లభిస్తుంది (2026-12-31 వరకు చెల్లుబాటు అవుతుంది).",
+        "placeholder_template": "{outlet_name} ({channel}) కోసం డిసెంబర్ స్కీమ్: {sku_name} {min_qty}+ కేసులు ఆర్డర్ చేస్తే {benefit} లభిస్తుంది ({valid_to} వరకు చెల్లుబాటు అవుతుంది).",
+        "filled_values": {
+          "outlet_name": "Sri Lakshmi Kirana",
+          "channel": "kirana",
+          "sku_name": "FreshFizz Cola 500ml (24-pack)",
+          "min_qty": "10 / 25",
+          "benefit": "5% / 8% off",
+          "valid_to": "2026-12-31"
+        },
+        "detected_lang": "te",
+        "intent": "scheme_lookup",
+        "rls_enforced_rep_id": "REP_101",
+        "grounded_schemes": [
+          {
+            "scheme_id": "SCH_2026_12_COLA",
+            "title": "December Cola Tiered Slab",
+            "benefit_type": "percentage",
+            "slabs": [
+              { "min_qty": 10, "discount_pct": 5.0, "free_qty": 0, "flat_amount": 0.0 },
+              { "min_qty": 25, "discount_pct": 8.0, "free_qty": 0, "flat_amount": 0.0 }
+            ],
+            "valid_to": "2026-12-31",
+            "version": 1,
+            "circular_ref": "CIR-DEC-2026-TG-AP p.2"
+          }
+        ],
+        "order_diagnostics": null,
+        "citations": ["CIR-DEC-2026-TG-AP p.2: Cola Kirana & Bakery Slab"],
+        "tool_trace": ["rls_lock(REP_101)", "lookup_active_schemes(OUT_1001)", "hybrid_search(active_chunks)", "placeholder_fill_verify()"],
+        "cache_hit": false,
+        "fallback_mode": false,
+        "latency_ms": 42
+      },
+      "errorSchema": {
+        "error": { "code": "OUTLET_NOT_ACCESSIBLE", "message": "Access denied by Row-Level Security: outlet is not assigned to your rep_id", "details": { "outlet_id": "OUT_2001" } }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/orders",
+      "summary": "Record mobile order with client_order_id idempotency, RLS check, deterministic slab calculation, and live rollup update",
+      "requestSchema": {
+        "headers": { "X-Demo-User-Id": "REP_101", "X-Demo-Role": "rep" },
+        "body": {
+          "client_order_id": "ord-client-001",
+          "outlet_id": "OUT_1001",
+          "items": [{ "sku_id": "SKU_COLA_500", "qty": 25, "applied_scheme_id": "SCH_2026_12_COLA" }]
+        }
+      },
+      "responseSchema": {
+        "order_id": "ORD_10051",
+        "client_order_id": "ord-client-001",
+        "idempotent_replay": false,
+        "status": "accepted",
+        "gross_amount": 12000.0,
+        "discount_amount": 960.0,
+        "free_qty_awarded": 0,
+        "net_amount": 11040.0,
+        "applied_scheme_id": "SCH_2026_12_COLA"
+      },
+      "errorSchema": {
+        "error": { "code": "INVALID_SCHEME", "message": "Scheme expired, excluded for channel, or minimum quantity not met", "details": {} }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/manager/summary",
+      "summary": "Near-real-time sales summary by area, rep, and product (enforces Superset-style territory RLS)",
+      "requestSchema": {
+        "headers": { "X-Demo-User-Id": "MGR_01", "X-Demo-Role": "manager" },
+        "query": { "area": "" }
+      },
+      "responseSchema": {
+        "manager_id": "MGR_01",
+        "rls_territory_scope": ["HYD_SOUTH", "HYD_EAST"],
+        "last_refreshed_at": "2026-12-11T10:20:00Z",
+        "total_sales": 1482500.0,
+        "total_orders": 142,
+        "by_area": [{ "area": "Dilsukhnagar", "sales": 620000.0, "orders": 58 }],
+        "by_rep": [{ "rep_id": "REP_101", "rep_name": "Ravi Kumar", "sales": 845000.0, "orders": 79 }],
+        "by_product": [{ "sku_id": "SKU_COLA_500", "sku_name": "FreshFizz Cola 500ml (24-pack)", "sales": 710000.0, "cases": 1520 }]
+      },
+      "errorSchema": {
+        "error": { "code": "FORBIDDEN", "message": "Manager or Admin role required", "details": {} }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/schemes",
+      "summary": "List all scheme rules + slabs across draft, active, and expired versions (Admin only)",
+      "requestSchema": {
+        "headers": { "X-Demo-User-Id": "ADM_01", "X-Demo-Role": "admin" }
+      },
+      "responseSchema": {
+        "schemes": []
+      },
+      "errorSchema": {
+        "error": { "code": "FORBIDDEN", "message": "Admin role required", "details": {} }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/schemes/upload",
+      "summary": "Extract draft scheme rule + slabs from circular text/PDF upload (stays draft until approved)",
+      "requestSchema": {
+        "headers": { "X-Demo-User-Id": "ADM_01", "X-Demo-Role": "admin" },
+        "body": {
+          "title": "Mid-Month Mango Boost",
+          "circular_id": "CIR-DEC-2026-CORR-1",
+          "sku_id": "SKU_MANGO_250",
+          "benefit_type": "free_goods",
+          "region": "Telangana",
+          "excluded_channels": ["pan"],
+          "valid_from": "2026-12-11",
+          "valid_to": "2026-12-31",
+          "supersedes_scheme_id": "SCH_2026_12_MANGO",
+          "slabs": [{ "min_qty": 10, "discount_pct": 0.0, "free_qty": 1, "flat_amount": 0.0 }],
+          "circular_notes": "Buy 10 cases Mango 250ml, get 1 case free (kirana & bakery only)."
+        }
+      },
+      "responseSchema": {
+        "scheme_id": "SCH_2026_12_MANGO_V2",
+        "status": "draft",
+        "version": 2
+      },
+      "errorSchema": {
+        "error": { "code": "FORBIDDEN", "message": "Admin role required", "details": {} }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/schemes/{scheme_id}/approve",
+      "summary": "Approve draft scheme, expire superseded version, and purge affected Redis scheme cache",
+      "requestSchema": {
+        "headers": { "X-Demo-User-Id": "ADM_01", "X-Demo-Role": "admin" }
+      },
+      "responseSchema": {
+        "scheme_id": "SCH_2026_12_MANGO_V2",
+        "status": "active",
+        "expired_scheme_id": "SCH_2026_12_MANGO",
+        "cache_cleared_keys": 3
+      },
+      "errorSchema": {
+        "error": { "code": "NOT_FOUND", "message": "Draft scheme not found", "details": {} }
+      }
+    }
+  ]
+}

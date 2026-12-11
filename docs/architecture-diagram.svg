@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#17406D"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+
+  <!-- Title Bar -->
+  <text x="40" y="40" font-size="22" font-weight="700" fill="#17406D">FreshFizz Smart Sales Assistant — System Architecture</text>
+  <text x="40" y="64" font-size="13.5" fill="#64748B">Precomputed morning visit plans · Verified scheme rules (zero invented discounts) · Per-rep database isolation</text>
+
+  <!-- Column Backgrounds (start at y=118 so top routing lane y=76..114 is completely clear) -->
+  <rect x="36" y="118" width="265" height="702" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="56" y="148" font-size="13.5" font-weight="700" fill="#17406D" letter-spacing="0.5">1. USERS &amp; APPS</text>
+
+  <rect x="348" y="118" width="445" height="702" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="368" y="148" font-size="13.5" font-weight="700" fill="#17406D" letter-spacing="0.5">2. ACCESS CONTROL &amp; SERVER</text>
+
+  <rect x="840" y="118" width="380" height="702" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="860" y="148" font-size="13.5" font-weight="700" fill="#17406D" letter-spacing="0.5">3. DATA &amp; FAST MEMORY</text>
+
+  <rect x="1266" y="118" width="298" height="702" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="1286" y="148" font-size="13.5" font-weight="700" fill="#17406D" letter-spacing="0.5">4. EXTERNAL &amp; AI</text>
+
+  <!-- Column 1 Cards -->
+  <rect x="56" y="170" width="225" height="145" rx="10" fill="#FFFFFF" stroke="#17406D" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="72" y="198" font-size="15" font-weight="700" fill="#0F172A">Sales Rep Mobile App</text>
+  <text x="72" y="220" font-size="12" fill="#475569">2,000 reps · 30–40 visits/day</text>
+  <text x="72" y="242" font-size="12" fill="#334155">• Daily visit list (cached offline)</text>
+  <text x="72" y="262" font-size="12" fill="#334155">• Ask Q&amp;A (EN / Telugu / Hindi)</text>
+  <text x="72" y="282" font-size="12" fill="#334155">• Submit shop orders</text>
+
+  <rect x="56" y="346" width="225" height="125" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="72" y="374" font-size="15" font-weight="700" fill="#0F172A">Manager Dashboard</text>
+  <text x="72" y="396" font-size="12" fill="#475569">Area &amp; Regional Managers</text>
+  <text x="72" y="418" font-size="12" fill="#334155">• Near-real-time sales view</text>
+  <text x="72" y="438" font-size="12" fill="#334155">• Filter by area, rep, product</text>
+
+  <rect x="56" y="502" width="225" height="125" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="72" y="530" font-size="15" font-weight="700" fill="#0F172A">Admin / Ops Portal</text>
+  <text x="72" y="552" font-size="12" fill="#475569">Trade Marketing Team</text>
+  <text x="72" y="574" font-size="12" fill="#334155">• Upload monthly scheme PDFs</text>
+  <text x="72" y="594" font-size="12" fill="#334155">• Review &amp; approve rules</text>
+
+  <!-- Column 2 Cards -->
+  <rect x="370" y="170" width="400" height="86" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="386" y="197" font-size="14.5" font-weight="700" fill="#1E3A8A">Login &amp; Access Gate (Token Check)</text>
+  <text x="386" y="218" font-size="12" fill="#1E40AF">Reads rep_id &amp; role from login token · Blocks unauthorized users</text>
+  <text x="386" y="237" font-size="12" fill="#2563EB">HTTPS encryption &amp; rate limiting</text>
+
+  <rect x="370" y="284" width="400" height="226" rx="10" fill="#FFFFFF" stroke="#17406D" stroke-width="2" filter="url(#shadow)"/>
+  <text x="386" y="313" font-size="15" font-weight="700" fill="#0F172A">Backend Server (Python + FastAPI)</text>
+
+  <rect x="386" y="330" width="368" height="48" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="398" y="350" font-size="12.5" font-weight="700" fill="#0F172A">1. Visit Plan &amp; Order API</text>
+  <text x="398" y="367" font-size="11.5" fill="#475569">Serves cached morning plan (&lt;100 ms) &amp; records new orders</text>
+
+  <rect x="386" y="388" width="368" height="48" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="398" y="408" font-size="12.5" font-weight="700" fill="#0F172A">2. Safe Q&amp;A Router (Tool Calling)</text>
+  <text x="398" y="425" font-size="11.5" fill="#475569">Runs verified scheme lookup &amp; pre-written sales queries</text>
+
+  <rect x="386" y="446" width="368" height="48" rx="7" fill="#FEF3C7" stroke="#D97706"/>
+  <text x="398" y="466" font-size="12.5" font-weight="700" fill="#92400E">3. Placeholder Fill &amp; Number Check</text>
+  <text x="398" y="483" font-size="11.5" fill="#92400E">Code fills {discount}/{min_qty} from DB; verifies no invented %</text>
+
+  <!-- Put Data & PDF Workers on LEFT (y=536) so Admin Portal arrow doesn't cross Batch Job, and 6AM Batch Job on RIGHT (next to Data column!) -->
+  <rect x="370" y="536" width="192" height="126" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="384" y="562" font-size="13.5" font-weight="700" fill="#0F172A">Data &amp; PDF Workers</text>
+  <text x="384" y="584" font-size="11.5" fill="#334155">• Syncs Data Lake tables</text>
+  <text x="384" y="604" font-size="11.5" fill="#334155">• Extracts PDF rules</text>
+  <text x="384" y="624" font-size="11.5" fill="#334155">• 5-min sales rollups</text>
+  <text x="384" y="644" font-size="11.5" fill="#B45309" font-weight="600">Needs Admin approval</text>
+
+  <rect x="578" y="536" width="192" height="126" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="592" y="562" font-size="13.5" font-weight="700" fill="#0F172A">6:00 AM Batch Job</text>
+  <text x="592" y="584" font-size="11.5" fill="#334155">• Scores full rep beat (~150–200)</text>
+  <text x="592" y="604" font-size="11.5" fill="#334155">• Picks top 30–40 + SKUs/shop</text>
+  <text x="592" y="624" font-size="11.5" fill="#334155">• Matches active schemes</text>
+  <text x="592" y="644" font-size="11.5" fill="#0F766E" font-weight="600">$0 AI cost for visit lists</text>
+
+  <!-- Note box -->
+  <rect x="370" y="688" width="400" height="110" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="386" y="715" font-size="13" font-weight="700" fill="#065F46">Why This Stays Fast &amp; Affordable</text>
+  <text x="386" y="737" font-size="12" fill="#065F46">• Morning rush (2,000 reps at 8:30 AM) hits Redis, not AI</text>
+  <text x="386" y="757" font-size="12" fill="#065F46">• AI runs only for plain-language Q&amp;A (~15k–20k/day)</text>
+  <text x="386" y="777" font-size="12" fill="#065F46">• Serverless containers scale down outside work hours</text>
+
+  <!-- Column 3 Cards -->
+  <rect x="862" y="170" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="880" y="198" font-size="15" font-weight="700" fill="#991B1B">Fast Memory Cache (Redis)</text>
+  <text x="880" y="220" font-size="12" fill="#334155">• Morning visit plans (scoped by rep_id)</text>
+  <text x="880" y="240" font-size="12" fill="#334155">• Common Q&amp;A (scoped by region/channel)</text>
+  <text x="880" y="259" font-size="11.5" fill="#64748B">Cleared immediately on scheme approval</text>
+
+  <rect x="862" y="300" width="336" height="270" rx="10" fill="#FFFFFF" stroke="#17406D" stroke-width="2" filter="url(#shadow)"/>
+  <text x="880" y="328" font-size="15" font-weight="700" fill="#17406D">Managed PostgreSQL 16 + pgvector</text>
+  <text x="880" y="348" font-size="12" fill="#475569">Primary + standby replica · Tables, search &amp; access rules</text>
+
+  <rect x="880" y="364" width="300" height="58" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="892" y="386" font-size="12.5" font-weight="700" fill="#1E3A8A">Per-Rep &amp; Territory Access (RLS)</text>
+  <text x="892" y="405" font-size="11.5" fill="#1E40AF">DB enforces rep_id; Superset enforces manager RLS</text>
+
+  <text x="880" y="446" font-size="12" fill="#334155">• Outlets, Reps, Products, Orders, Stock</text>
+  <text x="880" y="468" font-size="12" fill="#334155">• Scheme Rules + Slabs (1 active version)</text>
+  <text x="880" y="490" font-size="12" fill="#334155">• Circular Text + Multilingual Vectors</text>
+  <text x="880" y="512" font-size="12" fill="#334155">• 5-Min Sales Summary Tables (for BI)</text>
+  <text x="880" y="534" font-size="12" fill="#334155">• Q&amp;A Audit Logs (for tracking &amp; fixes)</text>
+
+  <rect x="862" y="596" width="336" height="100" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="880" y="624" font-size="15" font-weight="700" fill="#0F172A">Cloud File Storage</text>
+  <text x="880" y="646" font-size="12" fill="#334155">• Monthly PDF Circulars (original files)</text>
+  <text x="880" y="666" font-size="12" fill="#334155">• Archived logs &amp; rule history</text>
+
+  <!-- Column 4 Cards -->
+  <rect x="1286" y="170" width="258" height="175" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="1304" y="198" font-size="15" font-weight="700" fill="#5B21B6">Managed AI Model</text>
+  <text x="1304" y="220" font-size="12" fill="#6D28D9">Small, Low-Cost Tier (Flash-class)</text>
+  <text x="1304" y="246" font-size="12" fill="#334155">• Understands EN / TE / HI</text>
+  <text x="1304" y="266" font-size="12" fill="#334155">• Picks which safe tool to run</text>
+  <text x="1304" y="286" font-size="12" fill="#334155">• Uses {discount} placeholders</text>
+  <text x="1304" y="314" font-size="11.5" font-weight="700" fill="#991B1B">Never writes raw discount numbers</text>
+
+  <rect x="1286" y="388" width="258" height="150" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="1304" y="416" font-size="15" font-weight="700" fill="#115E59">Existing Data Lake</text>
+  <text x="1304" y="438" font-size="12" fill="#0F766E">FreshFizz Source of Truth</text>
+  <text x="1304" y="464" font-size="12" fill="#334155">• Historical orders</text>
+  <text x="1304" y="484" font-size="12" fill="#334155">• 50,000 outlet records</text>
+  <text x="1304" y="504" font-size="12" fill="#334155">• Warehouse stock levels</text>
+
+  <!-- Cleanly Routed Arrows (no text or box crossings) -->
+  <!-- Clients -> Auth / API / Workers -->
+  <line x1="281" y1="220" x2="366" y2="213" stroke="#17406D" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <line x1="281" y1="408" x2="366" y2="395" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="281" y1="565" x2="366" y2="590" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Auth -> FastAPI -->
+  <line x1="570" y1="256" x2="570" y2="280" stroke="#17406D" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- FastAPI -> Redis & Postgres (via corridor x=793..840) -->
+  <path d="M 770 345 L 812 345 L 812 222 L 858 222" fill="none" stroke="#17406D" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="770" y1="412" x2="858" y2="412" stroke="#17406D" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- 6 AM Batch Job -> Postgres & Redis (cleanly through corridor x=812..840) -->
+  <path d="M 770 572 L 824 572 L 824 470 L 858 470" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <path d="M 770 556 L 812 556 L 812 246 L 858 246" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+  <!-- Workers -> Storage & Postgres (routed cleanly below Batch Job to Storage/Postgres) -->
+  <path d="M 466 662 L 466 675 L 802 675 L 802 646 L 858 646" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 802 646 L 802 520 L 858 520" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Top Routing Lane (y=88..112): FastAPI -> Managed AI Model (completely above all column boxes!) -->
+  <path d="M 770 302 L 802 302 L 802 96 L 1455 96 L 1455 166" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <rect x="960" y="83" width="295" height="24" rx="12" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="1107" y="99" text-anchor="middle" font-size="12" font-weight="600" fill="#5B21B6">Intent, tool selection &amp; EN/TE/HI reply</text>
+
+  <!-- Bottom Routing Lane (y=835..875): Data Lake -> Data & PDF Workers (routed cleanly outside green note box) -->
+  <path d="M 1415 538 L 1415 852 L 324 852 L 324 625 L 366 625" fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <rect x="815" y="839" width="290" height="24" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="960" y="855" text-anchor="middle" font-size="12" font-weight="600" fill="#065F46">Scheduled sync (orders, outlets, stock)</text>
+</svg>
